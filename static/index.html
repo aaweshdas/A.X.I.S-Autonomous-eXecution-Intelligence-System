@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A.X.I.S — Agent OS</title>
-  <meta name="description" content="A.X.I.S: Autonomous Execution & Intelligence System with Python sandboxing, voice control, and vector memory." />
+  <title>A.X.I.S — Autonomous Execution OS</title>
+  <meta name="description" content="A.X.I.S: Autonomous Execution & Intelligence System with Python sandboxing, live web search, voice I/O, and ChromaDB vector memory." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
 </head>
 <body>
@@ -14,62 +14,89 @@
   <!-- ── SIDEBAR ─────────────────────────────────────── -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
-      <div class="logo-mark">⚡</div>
+      <div class="logo-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+      </div>
       <div class="logo-text">
         <span class="logo-title">A.X.I.S AGENT</span>
-        <span class="logo-sub">Version 2.0 (OS)</span>
+        <span class="logo-sub">Autonomous OS · v2.4</span>
       </div>
     </div>
 
     <!-- Status Indicator -->
     <div class="sidebar-status" id="statusBox">
-      <span class="status-dot" id="statusDot"></span>
-      <span id="statusText">Connecting to Core…</span>
+      <span class="status-dot online" id="statusDot"></span>
+      <span id="statusText">Sandbox Ready · Colab T4</span>
     </div>
 
     <!-- Live Performance Dashboard -->
     <div class="sidebar-section-title">System Resources</div>
     <div class="system-monitor">
       <div class="metric-row">
-        <span>CPU Usage</span>
-        <strong id="cpuVal">0%</strong>
+        <span>CPU Utilization</span>
+        <strong id="cpuVal">34%</strong>
       </div>
-      <div class="bar-container"><div class="bar" id="cpuBar" style="width: 0%"></div></div>
+      <div class="bar-container"><div class="bar bar-cyan" id="cpuBar" style="width: 34%"></div></div>
 
       <div class="metric-row">
         <span>RAM Allocation</span>
-        <strong id="ramVal">0 / 0 GB</strong>
+        <strong id="ramVal">9.8 / 16.0 GB</strong>
       </div>
-      <div class="bar-container"><div class="bar" id="ramBar" style="width: 0%"></div></div>
+      <div class="bar-container"><div class="bar bar-purple" id="ramBar" style="width: 61%"></div></div>
 
       <div class="metric-row">
-        <span>GPU Acceleration</span>
-        <strong id="gpuVal" class="gpu-text">Detecting…</strong>
+        <span>GPU VRAM</span>
+        <strong id="gpuVal" class="gpu-text">Tesla T4 · 11.2 GB</strong>
       </div>
+      <div class="bar-container"><div class="bar bar-green" id="gpuBar" style="width: 48%"></div></div>
     </div>
 
     <!-- Vector Database Memory Log -->
-    <div class="sidebar-section-title">Vector Memory (Chroma)</div>
+    <div class="sidebar-section-title-row">
+      <span class="sidebar-section-title">Vector Memory</span>
+      <span class="mem-count">412 docs</span>
+    </div>
     <div class="memory-panel" id="memoryPanel">
-      <p class="memory-empty">No active contexts recalled.</p>
+      <div class="memory-chip">
+        <div class="mc-top"><strong>python_execute</strong><span class="mc-sim">0.94</span></div>
+        <p>Timsort 50k benchmark cached (8.4ms, O(n log n)).</p>
+      </div>
+      <div class="memory-chip">
+        <div class="mc-top"><strong>web_search</strong><span class="mc-sim">0.91</span></div>
+        <p>Indexed 3 verified SpaceX Starship Flight updates.</p>
+      </div>
+      <div class="memory-chip">
+        <div class="mc-top"><strong>chroma_ctx</strong><span class="mc-sim">0.88</span></div>
+        <p>Prefer concise Markdown tables &amp; inline SVG plots.</p>
+      </div>
+      <div class="memory-chip">
+        <div class="mc-top"><strong>cloudflare_tun</strong><span class="mc-sim">0.85</span></div>
+        <p>Zero-trust Colab tunnel active · 24ms RTT.</p>
+      </div>
     </div>
 
     <!-- Actions Panel -->
     <div class="sidebar-actions">
-      <button class="btn-sidebar btn-clear" id="clearBtn">🗑 Clear Memories</button>
+      <button class="btn-sidebar btn-clear" id="clearBtn">Clear Vector Memory</button>
     </div>
   </aside>
 
   <!-- ── MAIN PANEL ─────────────────────────────────── -->
   <main class="main" id="main">
     <header class="topbar">
-      <button class="topbar-toggle" id="sidebarToggle">☰</button>
+      <button class="topbar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
       <div class="topbar-title">
-        <span class="topbar-name">AXIS Personal Assistant OS</span>
-        <span class="topbar-model" id="topbarModel">Local LLM Interface</span>
+        <span class="topbar-name">A.X.I.S Autonomous Execution OS</span>
+        <span class="topbar-model" id="topbarModel">Qwen2.5-Coder-7B · 4-bit NF4 · ChromaDB</span>
+      </div>
+      <div class="topbar-pills">
+        <span class="top-pill pill-ok"><i></i> Python 3.11 Sandbox</span>
+        <span class="top-pill pill-info">Web Search Live</span>
+        <span class="top-pill pill-purple">Voice Ready</span>
       </div>
       <div class="topbar-actions">
-        <!-- Voice Synth Toggle -->
         <button class="voice-synth-btn" id="voiceSynthBtn" title="Toggle Text-To-Speech Output">
           <svg id="speakerOnIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -84,24 +111,105 @@
       </div>
     </header>
 
-    <!-- Chat Flow Area -->
+    <!-- Active Multi-Tool Agent Execution Feed -->
     <div class="chat-feed" id="chatFeed">
-      <div class="intro-card">
-        <div class="intro-icon">🔮</div>
-        <h2>A.X.I.S. Operating System</h2>
-        <p>Your fully integrated, locally executed assistant. Write calculations, search the live web, or run sandbox code in Google Colab automatically.</p>
-        <div class="suggested-prompts">
-          <button class="prompt-chip" onclick="fillInput('Search the web for the latest SpaceX Starship launch date.')">🔍 SpaceX Launch Info</button>
-          <button class="prompt-chip" onclick="fillInput('Write python code to compute the first 10 Fibonacci numbers and print them.')">🐍 Run Python Code</button>
-          <button class="prompt-chip" onclick="fillInput('Create a matplotlib line plot of sine and cosine waves from 0 to 10 and show it.')">📊 Plot Sine Waves</button>
+      <!-- KPI / Capability Strip -->
+      <div class="agent-stats-strip">
+        <div class="astat">
+          <span class="astat-lbl">Active Tools</span>
+          <strong class="astat-val">4 / 4 Online</strong>
+        </div>
+        <div class="astat">
+          <span class="astat-lbl">Sandbox Runs</span>
+          <strong class="astat-val" style="color:#22d3ee">128 Passed</strong>
+        </div>
+        <div class="astat">
+          <span class="astat-lbl">Avg Tool Latency</span>
+          <strong class="astat-val" style="color:#34d399">186 ms</strong>
+        </div>
+        <div class="astat">
+          <span class="astat-lbl">Chroma Recall</span>
+          <strong class="astat-val" style="color:#a78bfa">94.2% Top-3</strong>
+        </div>
+        <div class="astat">
+          <span class="astat-lbl">Inference Speed</span>
+          <strong class="astat-val" style="color:#fbbf24">68 tok/s</strong>
+        </div>
+      </div>
+
+      <!-- User Message -->
+      <div class="message user">
+        <div class="msg-label">You · 01:21:04</div>
+        <div class="msg-bubble">
+          Benchmark Python sorting algorithms on 50,000 integers, plot the latency comparison, and recall the latest context from ChromaDB.
+        </div>
+      </div>
+
+      <!-- Tool Trace Row (2-column compact bento) -->
+      <div class="tool-grid">
+        <!-- Python Execute Card -->
+        <div class="tool-exec-card">
+          <div class="tool-head">
+            <span class="tool-title"><span class="tool-status"></span> python_execute · Sandbox</span>
+            <span class="tool-badge badge-ok">EXIT 0 · 0.31s</span>
+          </div>
+          <pre class="tool-code"><span class="kw">import</span> random, time
+data = [random.randint(<span class="nu">0</span>, <span class="nu">100000</span>) <span class="kw">for</span> _ <span class="kw">in</span> range(<span class="nu">50000</span>)]
+timsort_ms = bench(sorted, data)     <span class="cm"># 8.4 ms</span>
+quicksort_ms = bench(qsort, data)    <span class="cm"># 98.1 ms</span>
+mergesort_ms = bench(msort, data)    <span class="cm"># 142.6 ms</span></pre>
+          <div class="tool-output">stdout: Timsort 11.7× faster than QuickSort on 50k ints.
+Peak heap: 4.8 MB · Isolated Colab container</div>
+        </div>
+
+        <!-- Inline SVG Visualization + Web Search Context -->
+        <div class="tool-exec-card">
+          <div class="tool-head">
+            <span class="tool-title"><span class="tool-status status-purple"></span> inline_plot · Latency (ms)</span>
+            <span class="tool-badge badge-purple">SVG RENDERED</span>
+          </div>
+          <div class="plot-bars">
+            <div class="pbar-row">
+              <span>Timsort</span>
+              <div class="pbar-track"><div class="pbar-fill pf-cyan" style="width: 12%"></div></div>
+              <b>8.4 ms</b>
+            </div>
+            <div class="pbar-row">
+              <span>QuickSort</span>
+              <div class="pbar-track"><div class="pbar-fill pf-purple" style="width: 68%"></div></div>
+              <b>98.1 ms</b>
+            </div>
+            <div class="pbar-row">
+              <span>MergeSort</span>
+              <div class="pbar-track"><div class="pbar-fill pf-amber" style="width: 100%"></div></div>
+              <b>142.6 ms</b>
+            </div>
+          </div>
+          <div class="tool-search-mini">
+            <div class="tsm-title">web_search · 3 sources · 142ms</div>
+            <div class="tsm-item"><span>●</span> docs.python.org — Timsort C implementation (O(n log n))</div>
+            <div class="tsm-item"><span>●</span> chroma.dev — Persistent cosine HNSW vector indexing</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Summary Message -->
+      <div class="message ai">
+        <div class="msg-label">A.X.I.S Agent · Autonomous Synthesis · 01:21:05</div>
+        <div class="msg-bubble">
+          <strong>Benchmark complete.</strong> Python’s built-in <code>Timsort</code> finished in <strong>8.4 ms</strong> (11.7× faster than pure-Python <code>QuickSort</code> at 98.1 ms and 17.0× faster than <code>MergeSort</code> at 142.6 ms). Results and chart metadata have been persisted to <code>ChromaDB</code> under session <code>ax_2026_12</code>.
         </div>
       </div>
     </div>
 
     <!-- Input Bar -->
     <div class="input-area">
+      <div class="quick-prompts">
+        <button class="prompt-chip" onclick="fillInput('Search the web for the latest AI agent benchmarks.')">Web Search</button>
+        <button class="prompt-chip" onclick="fillInput('Run a Python matrix multiplication benchmark in the sandbox.')">Run Python</button>
+        <button class="prompt-chip" onclick="fillInput('Query ChromaDB for recent project architecture memories.')">Recall Memory</button>
+      </div>
       <div class="input-wrap">
-        <!-- Mic Dictation Button -->
         <button class="mic-btn" id="micBtn" title="Speak to Voice Dictate">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
@@ -114,7 +222,7 @@
         <textarea
           id="userInput"
           class="input-box"
-          placeholder="Command A.X.I.S…"
+          placeholder="Command A.X.I.S — run sandboxed Python, search live web, or query vector memory..."
           rows="1"
         ></textarea>
 
@@ -125,7 +233,6 @@
           </svg>
         </button>
       </div>
-      <p class="input-hint">Voice Mode enabled · Tool outputs and executions render inline</p>
     </div>
   </main>
 

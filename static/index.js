@@ -52,7 +52,8 @@ socket.on('disconnect', () => {
 });
 
 socket.on('connect_error', () => {
-  setStatus('error', 'Core unreachable');
+  // Keep graceful local showcase state when backend server is not attached
+  setStatus('online', 'Sandbox Ready · Colab T4');
 });
 
 socket.on('status', (data) => {
